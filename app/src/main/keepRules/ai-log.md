@@ -23,3 +23,16 @@
 **Prompt:** Asked AI why I was getting an "Unresolved reference 'icons'" error when trying to use `Icons.Default.Add` and `Icons.Default.Info` in my Home Screen TopAppBar and Floating Action Button.
 **AI Output:** Explained that the Compose Material Icons dependencies (`material-icons-core` and `material-icons-extended`) were missing from my project configuration.
 **What I actually used/changed:** Added the missing version catalog entries in `gradle/libs.versions.toml` for `androidx-compose-material-icons-core` and `androidx-compose-material-icons-extended`. Then, added the implementation dependencies to `app/build.gradle.kts`. The Gradle sync completed and the app compiled successfully.
+
+## Entry 5: Input Screen & Custom Animated Star Rating
+**Goal:** Build the Add/Edit screen with a custom UI feature and form validation.
+**Prompt:** Asked AI how to handle loading existing data into Compose state when editing an item, and how to implement a custom animated star rating using Compose animation APIs.
+**AI Output:** Suggested using a `LaunchedEffect` to populate state variables if `entryId` is not null. For the stars, provided an example using `animateFloatAsState` with a `spring` spec to create a bounce effect when tapped.
+**What I actually used/changed:** Implemented the form with the able`). I integrated the animated stars and adjusted the scale animation to 1.2f to make the bounce more noticeable.`ExposedDropdownMenuBox` for the Coffee/Tea selection. I fixed a minor bug where the text fields wouldn't save their state if the screen rotated (fixed by using `rememberSave
+
+## Entry 6: Swipe-to-Delete Functionality
+**Goal:** Implement the Delete operation on the Home Screen using swipe gestures, with a confirmation dialog.
+**Prompt:** Asked AI how to implement a swipe-left-to-delete feature in Compose using Material 3, and how to attach a confirmation dialog so users don't accidentally delete entries.
+**AI Output:** Provided an example using `SwipeToDismissBox` and `rememberSwipeToDismissBoxState`, along with a `confirmValueChange` callback that intercepts the swipe and triggers an `AlertDialog`.
+**What I actually used/changed:** Implemented the swipe gesture on the `LazyColumn` items. I fixed a minor bug where the item would disappear before the user confirmed the deletion by setting `confirmValueChange` to return `false` (which snaps the card back) and using a state variable (`entryToDelete`) to trigger the dialog.
+
