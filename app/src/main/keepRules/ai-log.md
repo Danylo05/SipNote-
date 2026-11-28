@@ -54,3 +54,20 @@
 **AI Output:** Provided the full `values-ru/strings.xml` file with accurate translations, and the Kotlin code for `Color.kt` and `Theme.kt` using a brown/cream palette. Also provided steps to create a vector asset.
 **What I actually used/changed:** Implemented the Russian localization and tested it by changing the emulator's system language to Russian. Implemented the Coffee theme colors. Created a custom coffee bean vector asset and updated the `AndroidManifest.xml` to use it as the app icon.
 
+## Entry 10: Two-Language Localization (English & Russian)
+**Goal:** Implement full support for English and Russian languages, ensuring the UI updates based on the device's language settings.
+**Prompt:** Asked AI for the Russian translations of my `strings.xml` file. Later asked why the app was still showing English even after I changed the emulator's system language to Russian.
+**AI Output:** Provided the `values-ru/strings.xml` translations. Explained that Jetpack Compose ignores hardcoded text, so I needed to replace all `Text("...")` with `stringResource(id = R.string...)` for the app to actually translate.
+**What I actually used/changed:** Created the `values-ru` directory. Replaced hardcoded strings in `HomeScreen`, `InputScreen`, and `StatsScreen` with `stringResource`. I fixed a bug where the language wasn't updating by fully uninstalling and reinstalling the app on the emulator (clearing the resource cache).
+
+## Entry 11: Custom Material 3 Coffee Theme
+**Goal:** Build a custom coffee-inspired color palette using the Material 3 Theme Builder, as required by the design document.
+**Prompt:** Asked AI how to properly override the default Material 3 theme colors in Compose to use custom brown and cream colors, and why my colors weren't showing up.
+**AI Output:** Provided the updated `Color.kt` and `Theme.kt` boilerplate. AI pointed out that `dynamicColor` must be set to `false` in the `SipNoteTheme` composable, otherwise Android 12+ will override custom colors with the user's wallpaper colors.
+**What I actually used/changed:** Defined a `CoffeeBrown` primary color and a `CoffeeCream` background. I changed `dynamicColor` to `false` in `Theme.kt` to ensure the coffee palette is applied consistently across all devices.
+
+## Entry 12: Vector Assets and App Icon
+**Goal:** Create a custom vector asset for the app icon and apply it to the launcher.
+**Prompt:** Asked AI how to create a vector asset in Android Studio and how to set it as the app launcher icon, as the new icon wasn't showing up on the emulator.
+**AI Output:** Provided steps for Vector Asset Studio and modifying `AndroidManifest.xml`. Suggested using the Image Asset (Adaptive & Legacy) tool instead of pointing the manifest directly to the drawable, because modern Android launchers cache icons and require adaptive mipmap files.
+**What I actually used/changed:** Created the `ic_coffee_bean.xml` vector asset. Used the Image Asset Studio to generate the proper `mipmap` folder resources. Also added the coffee bean vector icon to the `HomeScreen` TopAppBar to demonstrate UI feature implementation during the viva.

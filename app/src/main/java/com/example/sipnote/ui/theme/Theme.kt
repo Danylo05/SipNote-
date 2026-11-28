@@ -11,14 +11,6 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
-private val LightColorScheme = lightColorScheme(
-    primary = CoffeeBrown,
-    secondary = CoffeeBrownLight,
-    tertiary = CoffeeCreamDark,
-    background = CoffeeCreamLight,
-    surface = CoffeeCream
-)
-
 private val DarkColorScheme = darkColorScheme(
     primary = CoffeeBrownLight,
     secondary = CoffeeBrown,
@@ -27,13 +19,19 @@ private val DarkColorScheme = darkColorScheme(
     surface = CoffeeBrownDark
 )
 
-
+private val LightColorScheme = lightColorScheme(
+    primary = CoffeeBrown,
+    secondary = CoffeeBrownLight,
+    tertiary = CoffeeCreamDark,
+    background = CoffeeCreamLight,
+    surface = CoffeeCream
+)
 
 @Composable
 fun SipNoteTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    // set this to false so Coffee colors are actually used
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
@@ -41,7 +39,6 @@ fun SipNoteTheme(
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
