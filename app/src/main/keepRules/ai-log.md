@@ -42,3 +42,9 @@
 **AI Output:** Provided the Retrofit setup (interface, data class, and client), and suggested using `sumOf` to calculate the average rating safely. Provided the Compose UI with loading and error states.
 **What I actually used/changed:** Added the Internet permission to the Manifest. Implemented the StatsScreen. I fixed a minor bug where the app would crash if there were no entries in the database by adding a check for `totalDrinks > 0` before calculating the average. Added a loading spinner and a retry button for the API call.
 
+## Entry 8: Biometric Fingerprint Lock
+**Goal:** Implement a biometric lock screen so the user's data is private, matching Use Case 3 in the design document.
+**Prompt:** Asked AI how to implement `BiometricPrompt` in Compose, ensuring it falls back to the device PIN/Pattern after failed attempts. Later asked for help debugging why the prompt wasn't showing up on the emulator.
+**AI Output:** Provided the `MainActivity` implementation. When the prompt didn't show, AI suggested adding a `Toast` to check the `BiometricManager` error code.
+**What I actually used/changed:** Added the `USE_BIOMETRIC` permission to the Manifest. Implemented the authentication flow. Fixed the "prompt not showing" bug—discovered via the Toast that `BIOMETRIC_ERROR_NONE_ENROLLED` was firing. I resolved this by going into the emulator settings, setting a PIN, and enrolling a fake fingerprint.
+
