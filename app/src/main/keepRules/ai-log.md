@@ -67,7 +67,7 @@
 **What I actually used/changed:** Defined a `CoffeeBrown` primary color and a `CoffeeCream` background. I changed `dynamicColor` to `false` in `Theme.kt` to ensure the coffee palette is applied consistently across all devices.
 
 ## Entry 12: Vector Assets and App Icon
-**Goal:** Create a custom vector asset for the app icon and apply it to the launcher.
-**Prompt:** Asked AI how to create a vector asset in Android Studio and how to set it as the app launcher icon, as the new icon wasn't showing up on the emulator.
-**AI Output:** Provided steps for Vector Asset Studio and modifying `AndroidManifest.xml`. Suggested using the Image Asset (Adaptive & Legacy) tool instead of pointing the manifest directly to the drawable, because modern Android launchers cache icons and require adaptive mipmap files.
-**What I actually used/changed:** Created the `ic_coffee_bean.xml` vector asset. Used the Image Asset Studio to generate the proper `mipmap` folder resources. Also added the coffee bean vector icon to the `HomeScreen` TopAppBar to demonstrate UI feature implementation during the viva.
+**Goal:** Create a custom vector asset for the app icon and apply it to the launcher and the UI.
+**Prompt:** Asked AI how to create a vector asset in Android Studio, how to set it as the app launcher icon, and how to display it in the Compose UI because my icon wasn't showing up.
+**AI Output:** Provided steps for Vector Asset Studio, the Image Asset tool for the launcher, and the Compose `Icon(painter = painterResource(...))` code for the `TopAppBar`. AI also suggested using the `TopAppBarDefaults.topAppBarColors` to apply the custom theme colors to the app bar.
+**What I actually used/changed:** Created the `ic_coffee_bean.xml` vector asset. Generated the `mipmap` launcher icons. Added the icon to the `HomeScreen` TopAppBar alongside the app title, and styled the TopAppBar to match the custom coffee theme.

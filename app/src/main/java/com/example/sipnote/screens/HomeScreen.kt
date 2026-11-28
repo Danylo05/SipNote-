@@ -19,6 +19,11 @@ import com.example.sipnote.data.local.TastingEntity
 import com.example.sipnote.viewmodel.TastingViewModel
 import androidx.compose.ui.res.stringResource
 import com.example.sipnote.R
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.res.painterResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,12 +65,29 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(id = R.string.app_name)) },
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        // This loads custom vector asset
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_coffee_bean),
+                            contentDescription = "SipNote Logo",
+                            modifier = Modifier.size(28.dp),
+                            tint = MaterialTheme.colorScheme.onPrimary
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(id = R.string.app_name))
+                    }
+                },
                 actions = {
                     IconButton(onClick = onStatsClick) {
-                        Icon(Icons.Default.Info, contentDescription = "Stats and Info")
+                        Icon(Icons.Default.Info, contentDescription = stringResource(R.string.stats))
                     }
-                }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                    actionIconContentColor = MaterialTheme.colorScheme.onPrimary
+                )
             )
         },
         floatingActionButton = {
