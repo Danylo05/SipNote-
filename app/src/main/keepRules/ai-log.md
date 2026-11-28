@@ -36,3 +36,9 @@
 **AI Output:** Provided an example using `SwipeToDismissBox` and `rememberSwipeToDismissBoxState`, along with a `confirmValueChange` callback that intercepts the swipe and triggers an `AlertDialog`.
 **What I actually used/changed:** Implemented the swipe gesture on the `LazyColumn` items. I fixed a minor bug where the item would disappear before the user confirmed the deletion by setting `confirmValueChange` to return `false` (which snaps the card back) and using a state variable (`entryToDelete`) to trigger the dialog.
 
+## Entry 7: Stats Screen & Network API Integration
+**Goal:** Build the third screen to display statistics (total drinks, average rating) and fetch a "Fact of the Day" using a network API.
+**Prompt:** Asked AI how to calculate statistics from a list of database entries in Compose, and how to set up Retrofit to make a network request for a random fact.
+**AI Output:** Provided the Retrofit setup (interface, data class, and client), and suggested using `sumOf` to calculate the average rating safely. Provided the Compose UI with loading and error states.
+**What I actually used/changed:** Added the Internet permission to the Manifest. Implemented the StatsScreen. I fixed a minor bug where the app would crash if there were no entries in the database by adding a check for `totalDrinks > 0` before calculating the average. Added a loading spinner and a retry button for the API call.
+
