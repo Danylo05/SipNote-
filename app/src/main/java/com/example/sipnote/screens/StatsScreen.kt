@@ -9,8 +9,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.sipnote.R
 import com.example.sipnote.network.RetrofitClient
 import com.example.sipnote.viewmodel.TastingViewModel
 import kotlinx.coroutines.launch
@@ -23,7 +25,6 @@ fun StatsScreen(
 ) {
     val entries by viewModel.allEntries.collectAsState()
 
-    // Calculate Stats
     val totalDrinks = entries.size
     val averageRating = if (totalDrinks > 0) {
         entries.sumOf { it.rating }.toFloat() / totalDrinks
@@ -31,20 +32,21 @@ fun StatsScreen(
         0f
     }
 
-    // Network API State
-    var factText by remember { mutableStateOf("Loading fact of the day...") }
+    // Use the translated string as the initial state
+    var factText by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(true) }
     var isError by remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
-    // Fetch the fact when the screen opens
+    val errorString = stringResource(R.string.fact_error)
+
     LaunchedEffect(Unit) {
         try {
             val response = RetrofitClient.apiService.getRandomFact()
             factText = response.text
             isLoading = false
         } catch (e: Exception) {
-            factText = "Could not load fact. Check your internet connection."
+            factText = errorString
             isLoading = false
             isError = true
         }
@@ -53,10 +55,10 @@ fun StatsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Stats & Info") },
+                title = { Text(stringResource(R.string.stats)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 }
             )
@@ -70,7 +72,6 @@ fun StatsScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            // Stats Section
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
@@ -79,16 +80,19 @@ fun StatsScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Your Stats", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text("Total Drinks Logged: $totalDrinks", style = MaterialTheme.typography.bodyLarge)
-                    Text(
-                        text = if (totalDrinks > 0) "Average Rating: ${String.format("%.1f", averageRating)} / 5" else "Average Rating: N/A",
-                        style = MaterialTheme.typography.bodyLarge
-                    )
+                    Text(stringResource(R.string.your_stats), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+
+                    // Pass variables into localized strings
+                    Text(stringResource(R.string.total_drinks, totalDrinks), style = MaterialTheme.typography.bodyLarge)
+
+                    if (totalDrinks > 0) {
+                        Text(stringResource(R.string.avg_rating, String.format("%.1f", averageRating)), style = MaterialTheme.typography.bodyLarge)
+                    } else {
+                        Text(stringResource(R.string.avg_rating_na), style = MaterialTheme.typography.bodyLarge)
+                    }
                 }
             }
 
-            // Fact of the Day Section (Network API)
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
@@ -98,10 +102,11 @@ fun StatsScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Fact of the Day", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.fact_of_the_day), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
 
                     if (isLoading) {
                         CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally))
+                        Text(stringResource(R.string.loading), modifier = Modifier.align(Alignment.CenterHorizontally))
                     } else {
                         Text(
                             text = factText,
@@ -118,7 +123,7 @@ fun StatsScreen(
                                             factText = response.text
                                             isLoading = false
                                         } catch (e: Exception) {
-                                            factText = "Could not load fact. Check your internet connection."
+                                            factText = errorString
                                             isLoading = false
                                             isError = true
                                         }
@@ -126,7 +131,7 @@ fun StatsScreen(
                                 },
                                 modifier = Modifier.padding(top = 8.dp)
                             ) {
-                                Text("Retry")
+                                Text(stringResource(R.string.retry))
                             }
                         }
                     }

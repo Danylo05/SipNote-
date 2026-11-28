@@ -48,3 +48,9 @@
 **AI Output:** Provided the `MainActivity` implementation. When the prompt didn't show, AI suggested adding a `Toast` to check the `BiometricManager` error code.
 **What I actually used/changed:** Added the `USE_BIOMETRIC` permission to the Manifest. Implemented the authentication flow. Fixed the "prompt not showing" bug—discovered via the Toast that `BIOMETRIC_ERROR_NONE_ENROLLED` was firing. I resolved this by going into the emulator settings, setting a PIN, and enrolling a fake fingerprint.
 
+## Entry 9: Language Localization and Theme Assets
+**Goal:** Fulfill the requirements for two spoken languages (English & Russian), a custom theme, and a vector asset.
+**Prompt:** Asked AI to provide the Russian translations for my English `strings.xml` file and how to implement a custom Material 3 coffee-themed color palette.
+**AI Output:** Provided the full `values-ru/strings.xml` file with accurate translations, and the Kotlin code for `Color.kt` and `Theme.kt` using a brown/cream palette. Also provided steps to create a vector asset.
+**What I actually used/changed:** Implemented the Russian localization and tested it by changing the emulator's system language to Russian. Implemented the Coffee theme colors. Created a custom coffee bean vector asset and updated the `AndroidManifest.xml` to use it as the app icon.
+

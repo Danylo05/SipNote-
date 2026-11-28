@@ -17,6 +17,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.sipnote.data.local.TastingEntity
 import com.example.sipnote.viewmodel.TastingViewModel
+import androidx.compose.ui.res.stringResource
+import com.example.sipnote.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,7 +60,7 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("SipNote") },
+                title = { Text(stringResource(id = R.string.app_name)) },
                 actions = {
                     IconButton(onClick = onStatsClick) {
                         Icon(Icons.Default.Info, contentDescription = "Stats and Info")
@@ -79,7 +81,7 @@ fun HomeScreen(
                     .padding(paddingValues),
                 contentAlignment = Alignment.Center
             ) {
-                Text("No tastings logged yet. Add one!")
+                Text(stringResource(id = R.string.no_tastings))
             }
         } else {
             LazyColumn(

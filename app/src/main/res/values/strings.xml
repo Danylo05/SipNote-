@@ -1,3 +1,38 @@
 <resources>
     <string name="app_name">SipNote</string>
+    <string name="stats">Stats &amp; Info</string>
+    <string name="add_entry">Add Entry</string>
+    <string name="no_tastings">No tastings logged yet. Add one!</string>
+    <string name="origin_label">Origin: %1$s</string>
+    <string name="rating_label">Rating: %1$d / 5</string>
+    <string name="notes_label">Notes: %1$s</string>
+
+    <!-- Input Screen -->
+    <string name="add_tasting">Add Tasting</string>
+    <string name="edit_tasting">Edit Tasting</string>
+    <string name="back">Back</string>
+    <string name="beverage_name">Beverage Name *</string>
+    <string name="beverage_name_error">Please enter a name</string>
+    <string name="origin">Origin</string>
+    <string name="type">Type</string>
+    <string name="rating">Rating</string>
+    <string name="tasting_notes">Tasting Notes</string>
+    <string name="save">Save</string>
+    <string name="update">Update</string>
+
+    <!-- Stats Screen -->
+    <string name="your_stats">Your Stats</string>
+    <string name="total_drinks">Total Drinks Logged: %1$d</string>
+    <string name="avg_rating">Average Rating: %1$s / 5</string>
+    <string name="avg_rating_na">Average Rating: N/A</string>
+    <string name="fact_of_the_day">Fact of the Day</string>
+    <string name="loading">Loading fact of the day...</string>
+    <string name="fact_error">Could not load fact. Check your internet connection.</string>
+    <string name="retry">Retry</string>
+
+    <!-- Delete Dialog -->
+    <string name="delete_entry">Delete Entry</string>
+    <string name="delete_confirm">Are you sure you want to delete \'%1$s\'?</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
 </resources>

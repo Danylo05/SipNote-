@@ -17,8 +17,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.sipnote.R
 import com.example.sipnote.data.local.TastingEntity
 import com.example.sipnote.viewmodel.TastingViewModel
 
@@ -29,19 +31,17 @@ fun InputScreen(
     entryId: Int?,
     onNavigateBack: () -> Unit
 ) {
-    // Form State
     var beverageName by rememberSaveable { mutableStateOf("") }
     var origin by rememberSaveable { mutableStateOf("") }
     var type by rememberSaveable { mutableStateOf("Coffee") }
     var tastingNotes by rememberSaveable { mutableStateOf("") }
     var rating by rememberSaveable { mutableStateOf(0) }
 
-    // UI State
     var nameError by remember { mutableStateOf(false) }
     var typeExpanded by remember { mutableStateOf(false) }
+    // We keep the database values as English strings to prevent data mismatch when editing
     val types = listOf("Coffee", "Tea")
 
-    // Load existing data if in Edit Mode
     val entries by viewModel.allEntries.collectAsState()
     LaunchedEffect(entryId, entries) {
         if (entryId != null) {
@@ -59,10 +59,13 @@ fun InputScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (entryId == null) "Add Tasting" else "Edit Tasting") },
+                title = {
+                    // Localized Title
+                    Text(stringResource(if (entryId == null) R.string.add_tasting else R.string.edit_tasting))
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
                     }
                 }
             )
@@ -83,9 +86,9 @@ fun InputScreen(
                     beverageName = it
                     if (it.isNotBlank()) nameError = false
                 },
-                label = { Text("Beverage Name *") },
+                label = { Text(stringResource(R.string.beverage_name)) },
                 isError = nameError,
-                supportingText = { if (nameError) Text("Please enter a name") },
+                supportingText = { if (nameError) Text(stringResource(R.string.beverage_name_error)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
@@ -94,7 +97,7 @@ fun InputScreen(
             OutlinedTextField(
                 value = origin,
                 onValueChange = { origin = it },
-                label = { Text("Origin") },
+                label = { Text(stringResource(R.string.origin)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
@@ -108,7 +111,7 @@ fun InputScreen(
                     value = type,
                     onValueChange = {},
                     readOnly = true,
-                    label = { Text("Type") },
+                    label = { Text(stringResource(R.string.type)) },
                     trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = typeExpanded) },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -131,7 +134,7 @@ fun InputScreen(
             }
 
             // Animated Star Rating Component
-            Text("Rating", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.rating), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             AnimatedStarRating(
                 rating = rating,
                 onRatingChanged = { rating = it }
@@ -141,7 +144,7 @@ fun InputScreen(
             OutlinedTextField(
                 value = tastingNotes,
                 onValueChange = { tastingNotes = it },
-                label = { Text("Tasting Notes") },
+                label = { Text(stringResource(R.string.tasting_notes)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(120.dp),
@@ -176,13 +179,12 @@ fun InputScreen(
                     .fillMaxWidth()
                     .height(56.dp)
             ) {
-                Text(if (entryId == null) "Save" else "Update", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(if (entryId == null) R.string.save else R.string.update), style = MaterialTheme.typography.titleMedium)
             }
         }
     }
 }
 
-// THE CUSTOM UI FEATURE: Animated Star Rating
 @Composable
 fun AnimatedStarRating(
     rating: Int,
@@ -192,7 +194,6 @@ fun AnimatedStarRating(
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         for (i in 1..maxRating) {
             val isSelected = i <= rating
-            // Bounce animation when star is selected
             val scale by animateFloatAsState(
                 targetValue = if (isSelected) 1.2f else 1.0f,
                 animationSpec = spring(dampingRatio = 0.5f, stiffness = 1000f),

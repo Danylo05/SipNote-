@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">Заметки напитков</string>
+    <string name="stats">Статистика и Инфо</string>
+    <string name="add_entry">Добавить запись</string>
+    <string name="no_tastings">Пока нет записей. Добавьте одну!</string>
+    <string name="origin_label">Происхождение: %1$s</string>
+    <string name="rating_label">Оценка: %1$d / 5</string>
+    <string name="notes_label">Заметки: %1$s</string>
+
+    <string name="add_tasting">Добавить дегустацию</string>
+    <string name="edit_tasting">Редактировать дегустацию</string>
+    <string name="back">Назад</string>
+    <string name="beverage_name">Название напитка *</string>
+    <string name="beverage_name_error">Пожалуйста, введите название</string>
+    <string name="origin">Происхождение</string>
+    <string name="type">Тип</string>
+    <string name="rating">Оценка</string>
+    <string name="tasting_notes">Заметки о дегустации</string>
+    <string name="save">Сохранить</string>
+    <string name="update">Обновить</string>
+
+    <string name="your_stats">Ваша статистика</string>
+    <string name="total_drinks">Всего напитков: %1$d</string>
+    <string name="avg_rating">Средняя оценка: %1$s / 5</string>
+    <string name="avg_rating_na">Средняя оценка: Н/Д</string>
+    <string name="fact_of_the_day">Факт дня</string>
+    <string name="loading">Загрузка факта...</string>
+    <string name="fact_error">Не удалось загрузить факт. Проверьте интернет.</string>
+    <string name="retry">Повторить</string>
+
+    <string name="delete_entry">Удалить запись</string>
+    <string name="delete_confirm">Вы уверены, что хотите удалить \'%1$s\'?</string>
+    <string name="delete">Удалить</string>
+    <string name="cancel">Отмена</string>
+</resources>
